@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>د. خالد | مستشار أعمال متخصص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1e3a5f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --off-white: #f8f6f0;
+    --gray: #8899aa;
+    --light-gray: #e8edf2;
+    --text-dark: #0a1628;
+    --text-mid: #3a4a5c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 15px; font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; right: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 10px 24px; border-radius: 6px;
+    font-weight: 700 !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(30,58,95,0.6) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(201,168,76,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,1) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 700px; position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    margin-bottom: 30px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.6);
+    line-height: 1.8; max-width: 520px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 44px; margin-bottom: 44px;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .hero-stat-num {
+    font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1;
+  }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .hero-stat::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 22px; align-self: center;
+  }
+  .hero-stat:last-child::after { display: none; }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy);
+    padding: 16px 36px; border-radius: 8px;
+    font-size: 16px; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(201,168,76,0.4); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 36px; border-radius: 8px;
+    font-size: 16px; font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .hero-image-side {
+    position: absolute; left: 60px; bottom: 0;
+    width: 380px; opacity: 0.12;
+    animation: fadeUp 0.9s 0.3s ease both;
+    pointer-events: none;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 60px; }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--gold); font-size: 13px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 700; color: var(--text-dark);
+    line-height: 1.3; margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px; color: var(--text-mid);
+    line-height: 1.8; max-width: 560px;
+  }
+
+  .section-header { margin-bottom: 60px; }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 16px;
+    padding: 36px 32px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 4px; height: 0;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    transition: height 0.3s;
+    border-radius: 0 16px 0 0;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(10,22,40,0.1);
+    border-color: var(--gold-pale);
+  }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-size: 19px; font-weight: 700;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 15px; color: var(--text-mid);
+    line-height: 1.75;
+  }
+
+  /* ===== RESULTS ===== */
+  #results {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+
+  #results .section-title { color: var(--white); }
+  #results .section-sub { color: rgba(255,255,255,0.55); }
+
+  .results-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+
+  .results-metrics {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .metric-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 14px; padding: 28px 24px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .metric-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.35);
+  }
+
+  .metric-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .metric-value {
+    font-size: 38px; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1; margin-bottom: 6px;
+  }
+
+  .metric-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .metric-sub { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+  /* Chart */
+  .results-chart { position: relative; }
+  .chart-title {
+    font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.7);
+    margin-bottom: 24px; text-align: center;
+  }
+
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 16px;
+    height: 200px; padding: 0 10px;
+  }
+
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; }
+
+  .bar-pair { display: flex; gap: 6px; align-items: flex-end; height: 160px; }
+
+  .bar {
+    width: 28px; border-radius: 6px 6px 0 0;
+    transition: opacity 0.3s;
+    position: relative;
+  }
+  .bar.before { background: rgba(255,255,255,0.15); }
+  .bar.after { background: linear-gradient(180deg, var(--gold-light), var(--gold)); }
+  .bar:hover { opacity: 0.8; }
+
+  .bar-label { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  .chart-legend {
+    display: flex; gap: 20px; justify-content: center; margin-top: 16px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* ===== CASE STUDIES ===== */
+  #cases { background: var(--off-white); }
+
+  .cases-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .case-card {
+    background: var(--white);
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--light-gray);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .case-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(10,22,40,0.1); }
+
+  .case-header {
+    background: var(--navy);
+    padding: 24px 28px;
+    position: relative; overflow: hidden;
+  }
+  .case-header::after {
+    content: '';
+    position: absolute; bottom: -20px; left: -20px;
+    width: 80px; height: 80px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 50%;
+  }
+
+  .case-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .case-title { font-size: 17px; font-weight: 700; color: var(--white); }
+
+  .case-body { padding: 28px; }
+
+  .case-stats {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .case-stat {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .case-stat:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .case-stat-name { font-size: 14px; color: var(--text-mid); }
+  .case-stat-val {
+    font-size: 20px; font-weight: 800;
+    color: var(--navy);
+  }
+  .case-stat-val.positive { color: #1a7a4a; }
+
+  .case-duration {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--navy);
+    color: var(--gold); font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px;
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--white); }
+
+  .about-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--navy);
+    border-radius: 20px; padding: 50px 40px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute; top: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15), transparent);
+  }
+
+  .about-avatar {
+    width: 110px; height: 110px;
+    background: linear-gradient(135deg, var(--navy-light), var(--navy-mid));
+    border-radius: 50%;
+    border: 3px solid rgba(201,168,76,0.4);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+
+  .about-name {
+    font-family: 'Amiri', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--white); margin-bottom: 6px;
+  }
+
+  .about-role { font-size: 14px; color: var(--gold); margin-bottom: 24px; }
+
+  .about-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .badge {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px; padding: 5px 12px; border-radius: 20px;
+  }
+
+  .about-float-stat {
+    position: absolute;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    box-shadow: 0 12px 36px rgba(10,22,40,0.15);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-float-stat.top-left { top: -20px; right: -30px; }
+  .about-float-stat.bottom-right { bottom: -20px; left: -30px; }
+
+  .float-stat-num { font-size: 24px; font-weight: 900; color: var(--navy); }
+  .float-stat-label { font-size: 12px; color: var(--gray); }
+
+  .about-text h2 {
+    font-family: 'Amiri', serif;
+    font-size: 38px; font-weight: 700;
+    color: var(--text-dark); line-height: 1.3; margin-bottom: 20px;
+  }
+
+  .about-text p {
+    font-size: 16px; color: var(--text-mid);
+    line-height: 1.9; margin-bottom: 16px;
+  }
+
+  .about-credentials {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-top: 30px;
+  }
+
+  .credential {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px; border-radius: 10px;
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+  }
+
+  .credential-icon {
+    width: 38px; height: 38px; flex-shrink: 0;
+    background: var(--navy); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .credential-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--text-dark); }
+  .credential-text span { font-size: 13px; color: var(--gray); }
+
+  /* ===== CTA ===== */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 50%, rgba(30,58,95,0.4) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.55); margin: 0 auto 44px; }
+
+  .contact-buttons {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    justify-content: center; position: relative; z-index: 1;
+  }
+
+  .contact-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 15px 28px; border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .contact-btn:hover { transform: translateY(-3px); }
+
+  .contact-btn.whatsapp { background: #25d366; color: var(--white); box-shadow: 0 8px 24px rgba(37,211,102,0.25); }
+  .contact-btn.email { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+  .contact-btn.linkedin { background: #0077b5; color: var(--white); box-shadow: 0 8px 24px rgba(0,119,181,0.25); }
+  .contact-btn.phone { background: var(--gold); color: var(--navy); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+  .cta-section-content { position: relative; z-index: 1; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060e1b;
+    padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-brand {
+    font-family: 'Amiri', serif;
+    font-size: 22px; color: var(--gold);
+  }
+
+  .footer-text { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .services-grid, .cases-grid { grid-template-columns: 1fr; }
+    .results-layout, .about-layout { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+    .hero-stats { gap: 24px; }
+    .results-metrics { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">خالد</div>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#results">النتائج</a></li>
+    <li><a href="#cases">دراسات الحالات</a></li>
+    <li><a href="#about">عني</a></li>
+    <li><a href="#contact" class="nav-cta">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>
+      مستشار أعمال معتمد · خبرة +20 سنة
+    </div>
+    <h1>استراتيجي أعمال<br>متخصص في <em>نمو الشركات</em></h1>
+    <p class="hero-sub">
+      مستشار أعمال خبير يساعد الشركات على تحقيق نموها والقضاء على التحديات التجارية من خلال استراتيجيات مخصصة وقابلة للتطبيق.
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">+200</div>
+        <div class="hero-stat-label">شركة استشرتها</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">+20</div>
+        <div class="hero-stat-label">سنة خبرة</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">97%</div>
+        <div class="hero-stat-label">نسبة رضا العملاء</div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">احجز استشارة مجانية</a>
+      <a href="#cases" class="btn-secondary">اعرف النتائج</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">● الخدمات</div>
+    <h2 class="section-title">خدماتي الاستشارية</h2>
+    <p class="section-sub">حلول متكاملة تغطي كل جوانب نمو الأعمال — من الاستراتيجية إلى التنفيذ.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3>تحليل الأعمال</h3>
+      <p>تحليل مالي شامل وكشف الفرص ونقاط الضعف والمقارنة بالمنافسين لبناء قرارات أقوى.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🎯</div>
+      <h3>التخطيط الاستراتيجي</h3>
+      <p>وضع استراتيجية شاملة لتحقيق نمو أعمالك وتحقيق الأهداف طويلة الأمد بخطوات واضحة.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👥</div>
+      <h3>تطوير القيادة</h3>
+      <p>تطوير مهارات الفريق الإداري والقيادي وبناء ثقافة تنظيمية تدعم الإنتاجية والنمو.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">💰</div>
+      <h3>إدارة مالية</h3>
+      <p>استشارات مالية واستثمارية متخصصة لتحسين التدفقات النقدية وتعظيم الأرباح وتقليل التكاليف.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🌍</div>
+      <h3>التوسع الدولي</h3>
+      <p>مساعدة في التوسع نحو الأسواق الخارجية والدولية وبناء شراكات استراتيجية مربحة.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔄</div>
+      <h3>إعادة الهيكلة</h3>
+      <p>إعادة تنظيم وهيكلة العمليات لزيادة الكفاءة والإنتاجية وتخفيض التكاليف التشغيلية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-layout">
+    <div>
+      <div class="section-header reveal">
+        <div class="section-tag">● نتائج محققة</div>
+        <h2 class="section-title">أرقام تتحدث<br>عن نفسها</h2>
+        <p class="section-sub">عملائي يحققون نتائج استثنائية من خلال تطبيق الاستراتيجيات المخصصة والمتابعة الدقيقة.</p>
+      </div>
+
+      <div class="results-metrics reveal">
+        <div class="metric-card">
+          <div class="metric-icon">📈</div>
+          <div class="metric-value">+170%</div>
+          <div class="metric-label">متوسط نمو الإيرادات</div>
+          <div class="metric-sub">خلال أول 15 شهر</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🤝</div>
+          <div class="metric-value">+210%</div>
+          <div class="metric-label">زيادة العملاء</div>
+          <div class="metric-sub">من قاعدة الصملاء</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">⚡</div>
+          <div class="metric-value">40%</div>
+          <div class="metric-label">توفير الوقت</div>
+          <div class="metric-sub">تقليل 40% من وقت العمليات</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">🏆</div>
+          <div class="metric-value">+60%</div>
+          <div class="metric-label">تحسين الفريق</div>
+          <div class="metric-sub">زيادة إنتاجية الفريق</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="chart-title">نمو الإيرادات قبل وبعد الاستشارة</p>
+      <div class="bar-chart">
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div class="bar before" style="height:40px" title="قبل"></div>
+            <div class="bar after" style="height:95px" title="بعد"></div>
+          </div>
+          <div class="bar-label">سنة 1</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div class="bar before" style="height:55px"></div>
+            <div class="bar after" style="height:120px"></div>
+          </div>
+          <div class="bar-label">سنة 2</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div class="bar before" style="height:48px"></div>
+            <div class="bar after" style="height:140px"></div>
+          </div>
+          <div class="bar-label">سنة 3</div>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div class="bar before" style="height:60px"></div>
+            <div class="bar after" style="height:155px"></div>
+          </div>
+          <div class="bar-label">سنة 4</div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:rgba(255,255,255,0.2)"></div> قبل الاستشارة</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> بعد الاستشارة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="section-header reveal">
+    <div class="section-tag">● دراسات الحالات</div>
+    <h2 class="section-title">قصص نجاح حقيقية</h2>
+    <p class="section-sub">نتائج موثّقة من شركات حقيقية عملت معها عبر مختلف القطاعات.</p>
+  </div>
+
+  <div class="cases-grid">
+    <div class="case-card reveal">
+      <div class="case-header">
+        <div class="case-tag">الخدمات الاستشارية</div>
+        <div class="case-title">شركة استشارات</div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="case-stat">
+            <span class="case-stat-name">حجم المشروع</span>
+            <span class="case-stat-val positive">+320%</span>
+          </div>
+          <div class="case-stat">
+            <span class="case-stat-name">القيمة المتوسطة</span>
+            <span class="case-stat-val positive">+55%</span>
+          </div>
+        </div>
+        <div class="case-duration">⏱ الفترة الزمنية: 18 شهر</div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-header" style="background: linear-gradient(135deg, #1a3a2a, #0f2518);">
+        <div class="case-tag">التجارة الإلكترونية</div>
+        <div class="case-title">متجر إلكتروني</div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="case-stat">
+            <span class="case-stat-name">حجم المبيعات</span>
+            <span class="case-stat-val positive">+450%</span>
+          </div>
+          <div class="case-stat">
+            <span class="case-stat-name">معدل التحويل</span>
+            <span class="case-stat-val positive">+3.5%</span>
+          </div>
+        </div>
+        <div class="case-duration">⏱ الفترة الزمنية: 12 شهر</div>
+      </div>
+    </div>
+
+    <div class="case-card reveal">
+      <div class="case-header" style="background: linear-gradient(135deg, #1a2a3e, #0f1e30);">
+        <div class="case-tag">صناعة التكنولوجيا</div>
+        <div class="case-title">شركة تطوير برمجيات</div>
+      </div>
+      <div class="case-body">
+        <div class="case-stats">
+          <div class="case-stat">
+            <span class="case-stat-name">الإيرادات</span>
+            <span class="case-stat-val positive">+280%</span>
+          </div>
+          <div class="case-stat">
+            <span class="case-stat-name">العملاء الجدد</span>
+            <span class="case-stat-val positive">+120</span>
+          </div>
+        </div>
+        <div class="case-duration">⏱ الفترة الزمنية: 24 شهر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-layout">
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <div class="about-avatar">👨‍💼</div>
+        <div class="about-name">د. خالد</div>
+        <div class="about-role">مستشار أعمال متخصص · Business Consultant</div>
+        <div class="about-badges">
+          <span class="badge">MBA - إدارة الأعمال</span>
+          <span class="badge">+200 شركة</span>
+          <span class="badge">+20 دولة</span>
+          <span class="badge">مستشار معتمد</span>
+        </div>
+      </div>
+      <div class="about-float-stat top-left">
+        <div>
+          <div class="float-stat-num">+20</div>
+          <div class="float-stat-label">سنة خبرة</div>
+        </div>
+      </div>
+      <div class="about-float-stat bottom-right">
+        <div>
+          <div class="float-stat-num">97%</div>
+          <div class="float-stat-label">رضا العملاء</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-tag">● من أنا</div>
+      <h2>خبرة تتحول<br>إلى نتائج ملموسة</h2>
+      <p>أنا د. خالد، مستشار أعمال متخصص بخبرة تزيد عن 20 سنة في الاستشارات الأعمال والتخطيط التنظيمي.</p>
+      <p>درست إدارة الأعمال والاقتصاد وحصلت على شهادات عليا من جامعات عالمية مرموقة. عملت مع أكثر من 200 شركة من 30 دولة حول العالم في قطاعات مختلفة من الناشئة إلى الشركات الكبيرة.</p>
+      <p>تخصصي هو مساعدة الشركات على تحديد قيمتها الفريدة، وضع الخطة الصحيحة الأمامية، وتحقيق النمو المستدام والعائد التشغيلي.</p>
+
+      <div class="about-credentials">
+        <div class="credential">
+          <div class="credential-icon">🎓</div>
+          <div class="credential-text">
+            <strong>دكتوراه في إدارة الأعمال</strong>
+            <span>جامعة عالمية مرموقة · تخصص استراتيجية الأعمال</span>
+          </div>
+        </div>
+        <div class="credential">
+          <div class="credential-icon">🏛️</div>
+          <div class="credential-text">
+            <strong>عضو مجالس إدارة</strong>
+            <span>عضوية في مجالس إدارة متعددة الشركات الكبرى</span>
+          </div>
+        </div>
+        <div class="credential">
+          <div class="credential-icon">🌍</div>
+          <div class="credential-text">
+            <strong>خبرة دولية واسعة</strong>
+            <span>+30 دولة · الشرق الأوسط، أوروبا، وأمريكا الشمالية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section id="contact">
+  <div class="cta-section-content">
+    <div class="section-header reveal">
+      <div class="section-tag">● تواصل معي</div>
+      <h2 class="section-title">هل أنت مستعد للنمو؟</h2>
+      <p class="section-sub">تواصل معي اليوم واحصل على استشارة مجانية حول كيفية نمو شركتك وتحقيق أهدافها. سأساعدك على تحديد الخطة الصحيحة لأعمالك.</p>
+    </div>
+
+    <div class="contact-buttons reveal">
+      <a href="tel:+201000000000" class="contact-btn phone">📞 اتصل بي</a>
+      <a href="https://wa.me/201000000000" class="contact-btn whatsapp" target="_blank">💬 WhatsApp</a>
+      <a href="mailto:dr.khaled@example.com" class="contact-btn email">✉️ البريد</a>
+      <a href="https://linkedin.com" class="contact-btn linkedin" target="_blank">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">د. خالد</div>
+  <div class="footer-text">© 2024 د. خالد — مستشار أعمال. جميع الحقوق محفوظة.</div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.padding = window.scrollY > 50 ? '12px 60px' : '18px 60px';
+});
+</script>
+</body>
+</html>
